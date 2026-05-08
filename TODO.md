@@ -112,7 +112,17 @@ returns: `None`
 
 ---
 
-**send -> None*: Sends data of any size to the target machine, encrypted with the 128-bit AES encryption key.
+**send** -> None*: Sends data to the target machine.
+
+inputs:
+- `data: any`: the data you want to send, which can be any type.
+- `ignore_errors: bool = False`: whether to ignore errors when sending or not.
+- `lock_timeout: float = 10.0`: how long to wait when sending a message before timing out and raising an error.
+
+raises: 
+- `Lynxy.Exceptions.EmptyDataError` if sent data is empty
+- `Lynxy.Exceptions.ClientNotConnected` if your client is not connected to the other machine
+- `Lynxy.Exceptions.SendingTimeoutError` if your client can not send data after waiting for the lock to be released (trigger after `lock_timeout` time has passed).
 
 returns: `None`
 
@@ -136,7 +146,16 @@ returns: `None`
 
 # Decorators
 
-**event: Decorator**: Used as a decorator to set up functions to be triggered when events happen. Needs to be called on as a decorator function in order to configure what event you are subscribing to.
+**event**: Used as a decorator to set up functions to be triggered when events happen. Needs to be called on as a decorator function in order to configure what event you are subscribing to.
+```python
+# create our instance
+inst = Lynxy()
+
+# an example with the ON_MESSAGE event
+@inst.event(lynxy.Constants.Event.ON_MESSAGE)
+def on_message(message: lynxy.Pool.Message):
+     # blah blah blah
+```
 
 
 
