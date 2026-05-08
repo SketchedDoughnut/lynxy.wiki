@@ -51,13 +51,13 @@ datetime.strftime(datetime.now(), "%d/%m/%Y, %H:%M:%S")
 
 returns: `tuple[str, int]` IP address and port pair.
 
-
+---
 
 **get_actual_target -> tuple[str, int]**: Gets the most recent IP address and port of the other machine, which can change during usage.
 
 returns: `tuple[str, int]` IP address and port pair.
 
-
+---
 
 **config_heartbeat -> None**: Sets the heartbeat settings for maintaining a connection even if the client is not sending any data. <br>
 
@@ -69,7 +69,7 @@ inputs:
 
 returns: `None`
 
-
+---
 
 **set_connection -> None**: Sets how Lynxy will respond to the connection being closed. <br>
 
@@ -84,7 +84,7 @@ raises:
 
 returns: `None`
 
-
+---
 
 **connect -> None**: Connects to the other machine.
 
@@ -99,7 +99,7 @@ raises: `Exceptions.ConnectionFailedError` if connection role IDs are equal, or 
 
 returns: `None`
 
-
+---
 
 **close -> None**: Closes the connection with the target machine, after all information is sent / received.
 
@@ -110,15 +110,15 @@ raises: error when `ConnectionType` is set to `ConnectionType.ERROR`.
 
 returns: `None`
 
-
+---
 
 **send: Function**: Sends data of any size to the target machine, encrypted with the 128-bit AES encryption key.
 
-
+---
 
 **recv: Function**: Starts the background thread for recieving data.
 
-
+---
 
 **start_logging: Function**: Starts the logger which writes to a local file.
 
