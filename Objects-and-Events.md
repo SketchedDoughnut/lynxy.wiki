@@ -19,7 +19,7 @@ datetime.strftime(datetime.now(), "%d/%m/%Y, %H:%M:%S")
 
 ***
 
-# Data types
+# Events
 Lynxy uses events to trigger functions for when different things happen. Lynxy also attempts to pass inputs to these functions and there is, by default, always only 1 input. Below are example functions for each event.<br>
 **Note**: Events can be found in:
 ```python
