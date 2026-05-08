@@ -1,4 +1,4 @@
-This page details information about the objects and data types Lynxy has.
+What is this page about gang...
 
 ***
 
