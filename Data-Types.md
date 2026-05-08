@@ -28,15 +28,24 @@ lynxy.Constants.Event
 
 **ON_CONNECT** <br>
 ```python
-def myFunc(connected: bool) 'True or False depending on state of connection'
+'''
+connected: True or False depending on the state of the connection.
+'''
+def myFunc(connected: bool) 
 ```
 
 **ON_MESSAGE**
 ```python
-def myFunc(message: lynxy.Pool.Message) '''A Lynxy Message object'''
+'''
+A Lynxy Message Object
+'''
+def myFunc(message: lynxy.Pool.Message)
 ```
 
 **ON_CLOSE**
 ```python
-def myFunc(exception: lynxy.Exception.BaseLynxyException) '''Input can also be None'''
+'''
+An input from the Exceptions class. Can also be None.
+'''
+def myFunc(exception: lynxy.Exception.BaseLynxyException)
 ```
