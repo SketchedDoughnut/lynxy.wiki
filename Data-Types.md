@@ -37,7 +37,7 @@ def myFunc(connected: bool)
 **ON_MESSAGE**
 ```python
 '''
-A Lynxy Message Object
+A Lynxy Message Object.
 '''
 def myFunc(message: lynxy.Pool.Message)
 ```
