@@ -1,4 +1,14 @@
-What is this page about gang...
+# Client
+Everything to be used for Lynxy is within the `Lynxy` class instance:
+```python
+inst = Lynxy()
+```
+Additional information can be found within the `_comm`, `sec` and `parser` classes.
+```python
+inst.__comm # for all communication
+inst._comm.parser # for parser
+inst._comm.sec # for encryption
+```
 
 ***
 
@@ -20,10 +30,8 @@ datetime.strftime(datetime.now(), "%d/%m/%Y, %H:%M:%S")
 
 # Events
 Lynxy uses events to trigger functions for when different things happen. Lynxy also attempts to pass inputs to these functions and there is, by default, always only 1 input. Below are example functions for each event.<br>
-**Note**: Events can be found in:
-```python
-lynxy.Constants.Event
-```
+**Note**: Events can be found in `lynxy.Constants.Event`.
+
 
 **ON_CONNECT** <br>
 - `connected: bool`, `True` or `False` depending on the state of the connection attempts.
