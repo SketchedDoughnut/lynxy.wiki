@@ -40,5 +40,5 @@ def myFunc(message: lynxy.Pool.Message)
 **ON_CLOSE**
 - `exception: lynxy.Exceptions.BaseLynxyException`, an exception from Lynxy (can also be `None`).
 ```python
-def myFunc(exception: lynxy.Exception.BaseLynxyException)
+def myFunc(exception: lynxy.Exceptions.BaseLynxyException)
 ```
