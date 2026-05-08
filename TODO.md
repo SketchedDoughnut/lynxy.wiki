@@ -112,15 +112,21 @@ returns: `None`
 
 ---
 
-**send: Function**: Sends data of any size to the target machine, encrypted with the 128-bit AES encryption key.
+**send -> None*: Sends data of any size to the target machine, encrypted with the 128-bit AES encryption key.
+
+returns: `None`
 
 ---
 
-**recv: Function**: Starts the background thread for recieving data.
+**recv -> None**: Starts the background thread for recieving data. This is also called by the `connect()` function if `start_recv` is `True`.
+
+returns: `None`
 
 ---
 
-**start_logging: Function**: Starts the logger which writes to a local file.
+**start_logging -> None**: Starts the logger which writes to a local file named `lynxy.log`.
+
+returns: `None`
 
 
 
