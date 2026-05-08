@@ -27,25 +27,19 @@ lynxy.Constants.Event
 ```
 
 **ON_CONNECT** <br>
-```python
-'''
-connected: True or False depending on the state of the connection.
-'''
-def myFunc(connected: bool) 
+- connected: bool, `True` or `False` depending on the state of the connection attempts.
+```python 
+def myFunc(connected: bool)
 ```
 
 **ON_MESSAGE**
+- message: lynxy.Pool.Message, a Lynxy Message Object containing message data.
 ```python
-'''
-A Lynxy Message Object.
-'''
 def myFunc(message: lynxy.Pool.Message)
 ```
 
 **ON_CLOSE**
+- exception: lynxy.Exceptions.BaseLynxyException, an exception from Lynxy (can also be `None`).
 ```python
-'''
-An input from the Exceptions class. Can also be None.
-'''
 def myFunc(exception: lynxy.Exception.BaseLynxyException)
 ```
