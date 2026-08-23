@@ -15,25 +15,25 @@ lynxy.connect(target)
 
 3. We want to set up events for different things if they happen. These can be helpful for triggering functions when needed. Each function has its respective type to make it easier to understand what is being passed in. More information about types can be found on the page about events.
 ```python
-@client.event(lynxy.Constants.Event.ON_CONNECT)
+@client.event(lynxy.Event.ON_CONNECT)
 def my_function(connect_state: boolean):
      print(input)
 
-@client.event(lynxy.Constants.Event.ON_MESSAGE)
-def my_function(message: lynxy.Pool.Message):
+@client.event(lynxy.Event.ON_MESSAGE)
+def my_function(message: lynxy.Message):
      print(message.content)
 
-@client.event(lynxy.Constants.Event.ON_CLOSE)
-def my_function(error: lynxy.Exceptions.BaseLynxyException | None):
+@client.event(lynxy.Event.ON_CLOSE)
+def my_function(error: Exception| None):
      print(error)
 ```
 
-4. In order to send data, we can use the send function. This can send anything, and the data sent will be pickled then encrypted. When data is sent, Lynxy will take that and form it into a `lynxy.Pool.Message` object, setting the `created_at` timestamp to your machines time at the time of sending. The `recieved_at` is set on the recieving machine before triggering the `ON_MESSAGE` event.
+4. In order to send data, we can use the send function. This can send anything, and the data sent will be pickled then encrypted. When data is sent, Lynxy will take that and form it into a `lynxy.Message` object, setting the `created_at` timestamp to your machines time at the time of sending. The `recieved_at` is set on the recieving machine before triggering the `ON_MESSAGE` event.
 ```python
 data = 'hello!'
 client.send(data)
 '''
-data -> lynxy.Pool.Message 
+data -> lynxy.Message 
 attributes:
      - created_at
      - recieved_at
