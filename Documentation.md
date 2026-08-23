@@ -14,7 +14,7 @@ returns: `None`
 
 Additional information can be found within the `_comm`, `sec` and `parser` classes.
 ```python
-inst.__comm # for all communication
+inst._comm # for all communication
 inst._comm.parser # for parser
 inst._comm.sec # for encryption
 ```
@@ -27,7 +27,7 @@ inst._comm.sec # for encryption
 
 # Objects
 
-**lynxy.Pool.Message** <br>
+**lynxy.Message** <br>
 inputs:
 - `content`: the data being sent
 - `created_at`: the time at which the object was created on the host machine, set by doing: 
@@ -74,13 +74,13 @@ returns: `None`
 **set_connection -> None**: Sets how Lynxy will respond to the connection being closed. <br>
 
 inputs:
-- `connection_type: Constants.ConnectionType`: Type type of closing event, which can be any of the following:
+- `connection_type: lynxy.ConnectionType`: Type type of closing event, which can be any of the following:
      - `ConnectionType.EVENT`: Will trigger `EVENT.ON_CLOSE`. This is the default behavior.
      - `ConnectionType.ERROR`: Will raise an error that occurs on disconnect (whether graceful or not).
      - `ConnectionType.NONE`: Will not do anything when a disconnect occurs.
 
 raises:
-- `TypeError` if an invalid ConnectionType (not `Constants.ConnectionType` is used).
+- `TypeError` if an invalid ConnectionType (not `ConnectionType` is used).
 
 returns: `None`
 
@@ -93,7 +93,7 @@ inputs:
 - `start_recv: bool = True`: whether to start the thread to receive messages or not.
 - `timeout: int = 10`: how long to wait for each attempt to connect to the other client.
 - `attempts: int = 6`: how many attempts to make to connect to the other client.
-- `connection_bias: Constants.ConnectionBias = Constants.ConnectionBias.NONE`: The bias the client has when connecting to the other client. A client can either be a leader or a follower, which decides who sends data first during the handshake. By default this is figured out automatically, but preferences can be set with this parameter.
+- `connection_bias: lynxy.ConnectionBias = lynxy.ConnectionBias.NONE`: The bias the client has when connecting to the other client. A client can either be a leader or a follower, which decides who sends data first during the handshake. By default this is figured out automatically, but preferences can be set with this parameter.
 
 raises: `Exceptions.ConnectionFailedError` if connection role IDs are equal, or UDP / TCP connection fails.
 
@@ -152,8 +152,8 @@ returns: `None`
 inst = Lynxy()
 
 # an example with the ON_MESSAGE event
-@inst.event(lynxy.Constants.Event.ON_MESSAGE)
-def on_message(message: lynxy.Pool.Message):
+@inst.event(lynxy.Event.ON_MESSAGE)
+def on_message(message: lynxy.Message):
      # blah blah blah
 ```
 
@@ -166,7 +166,7 @@ def on_message(message: lynxy.Pool.Message):
 # Events
 
 Lynxy uses events to trigger functions for when different things happen. Lynxy also attempts to pass inputs to these functions and there is, by default, always only 1 input. Below are example functions for each event.<br>
-**Note**: Events can be found in `lynxy.Constants.Event`.
+**Note**: Events can be found in `lynxy.Event`.
 
 
 **ON_CONNECT** <br>
@@ -176,9 +176,9 @@ def myFunc(connected: bool)
 ```
 
 **ON_MESSAGE**
-- `message: lynxy.Pool.Message`, a Lynxy Message Object containing message data.
+- `message: lynxy.Message`, a Lynxy Message Object containing message data.
 ```python
-def myFunc(message: lynxy.Pool.Message)
+def myFunc(message: lynxy.Message)
 ```
 
 **ON_CLOSE**
