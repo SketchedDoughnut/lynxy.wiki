@@ -112,7 +112,7 @@ returns: `None`
 
 ---
 
-**send** -> None*: Sends data to the target machine.
+**send -> None**: Sends data to the target machine.
 
 inputs:
 - `data: any`: the data you want to send, which can be any type.
@@ -144,8 +144,9 @@ returns: `None`
 
 **event**: Used as a decorator to set up functions to be triggered when events happen. Needs to be called on as a decorator function in order to configure what event you are subscribing to.
 ```python
+import lynxy
 # create our instance
-inst = Lynxy()
+inst = lynxy.Client()
 
 # an example with the ON_MESSAGE event
 @inst.event(lynxy.Event.ON_MESSAGE)
