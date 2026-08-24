@@ -34,7 +34,7 @@ inputs:
 ```python
 datetime.strftime(datetime.now()`, "%d/%m/%Y, %H:%M:%S")
 ```
-- `recieved at`: the time at which the object was received on the target machine, set by doing:
+- `received_at`: the time at which the object was received on the target machine, set by doing:
 ```python
 datetime.strftime(datetime.now(), "%d/%m/%Y, %H:%M:%S")
 ```
@@ -128,7 +128,7 @@ returns: `None`
 
 ---
 
-**recv -> None**: Starts the background thread for recieving data. This is also called by the `connect()` function if `start_recv` is `True`.
+**recv -> None**: Starts the background thread for receiving data. This is also called by the `connect()` function if `start_recv` is `True`.
 
 returns: `None`
 
