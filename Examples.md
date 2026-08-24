@@ -1,15 +1,15 @@
 # Basic Usage
 Here is a basic example for setting up a Lynxy client, as well as some usages.
 
-1. First. we want to set up your client. It is advised to keep the IP the same, but you can change it if you want. As for the port, any port will work but the default one can be used (and is, in some ways, easier). In this example, `bind` is set to `True`, but you don't have to manually set it as it is `True` by default. the `bind` input dictates whether Lynxy will bind to your IP address and port on instantiation of the Lynxy class or when `connect()` is called.
+1. First. we want to set up your client. It is advised to keep the IP the same, but you can change it if you want. As for the port, any port will work but the default one can be used (and is, in some ways, easier).
 ```python
 import lynxy
-client = lynxy.Lynxy(bind=True)
+client = lynxy.Client()
 ```
 If you want to change the port, you can do so like this.
 ```python
 diff_host_info = ('', 12345)
-client = lynxy.Lynxy(bind=True, host=diff_host_info)
+client = lynxy.Client(host=diff_host_info)
 ```
 
 2. We want to set up events for different things if they happen. These can be helpful for triggering functions when needed. Each function has its respective type to make it easier to understand what is being passed in. More information about types can be found on the page about events. **Please note that events need to be registered before calling `connect()`. Not doing so will lead to unintended behavior.**
@@ -22,8 +22,8 @@ def my_function(connect_state: boolean):
 def my_function(message: lynxy.Message):
      print(message.content)
 
-@client.event(lynxy.Event.ON_CLOSE)
-def my_function(error: Exception| None):
+@client.event(lynxy.Event.ON_DISCONNECT)
+def my_function(error: lynxy.Exceptions.LynxyBaseException | None):
      print(error)
 ```
 
@@ -52,11 +52,11 @@ You now have a simple Lynxy client! It can look something like this:
 import lynxy
 
 # create our client
-client = lynxy.Lynxy(bind=True)
+client = lynxy.Client()
 
 # add our on_connect event
 @client.event(lynxy.Event.ON_CONNECT)
-def my_function(connect_state: boolean):
+def my_function(connect_state: bool):
      print(input)
 
 # add our on_message event
@@ -65,12 +65,12 @@ def my_function(message: lynxy.Message):
      print(message.content)
 
 # add our on_close event
-@client.event(lynxy.Event.ON_CLOSE)
+@client.event(lynxy.Event.ON_DISCONNECT)
 def my_function(error: Exception| None):
      print(error)
 
 # connect to the other computer using its IP and port
-target = ['123.456.78.910', 12345]
+target = ('123.456.78.910', 12345)
 lynxy.connect(target)
 
 # send messages, or exit
