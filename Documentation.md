@@ -95,7 +95,9 @@ inputs:
 - `attempts: int = 6`: how many attempts to make to connect to the other client.
 - `connection_bias: lynxy.ConnectionBias = lynxy.ConnectionBias.NONE`: The bias the client has when connecting to the other client. A client can either be a leader or a follower, which decides who sends data first during the handshake. By default this is figured out automatically, but preferences can be set with this parameter.
 
-raises: `lynxy.Exceptions.ConnectionFailedError` if connection role IDs are equal, or UDP / TCP connection fails.
+raises: 
+- `lynxy.Exceptions.ConnectionFailedError` if connection role IDs are equal, or UDP / TCP connection fails.
+- `lynxy.Exceptions.TargetUnavailableError` if the target machine is not ready for a connection.
 
 returns: `None`
 
