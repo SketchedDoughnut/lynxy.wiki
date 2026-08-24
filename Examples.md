@@ -27,7 +27,7 @@ def my_function(error: Exception| None):
      print(error)
 ```
 
-3. Now, we want to connect to the target machine. For this, we will assume it is another Lynxy client and connect as so.
+3. Now, we want to connect to the target machine. For this, we will assume it is another Lynxy client and connect as so. Do note that `connect()` is not a blocking function and code must continue after calling it to keep the program running. An example of this is in the full code example below.
 ```python
 target = ['123.456.78.910', 12345]
 lynxy.connect(target)
@@ -44,4 +44,42 @@ attributes:
      - recieved_at
      - content
 '''
+```
+
+You now have a simple Lynxy client! It can look something like this:
+```python
+# import lynxy
+import lynxy
+
+# create our client
+client = lynxy.Lynxy(bind=True)
+
+# add our on_connect event
+@client.event(lynxy.Event.ON_CONNECT)
+def my_function(connect_state: boolean):
+     print(input)
+
+# add our on_message event
+@client.event(lynxy.Event.ON_MESSAGE)
+def my_function(message: lynxy.Message):
+     print(message.content)
+
+# add our on_close event
+@client.event(lynxy.Event.ON_CLOSE)
+def my_function(error: Exception| None):
+     print(error)
+
+# connect to the other computer using its IP and port
+target = ['123.456.78.910', 12345]
+lynxy.connect(target)
+
+# send messages, or exit
+# loop keeps running as we need to keep the program going
+while True:
+     to_send = input('->')
+     if to_send.lower() == 'exit': 
+          break
+     sent: lynxy.Message = client.send(to_send)
+     print('sent:', sent.content)
+client.close()
 ```
