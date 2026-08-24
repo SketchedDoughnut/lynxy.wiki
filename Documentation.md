@@ -2,11 +2,11 @@
 
 Everything to be used for Lynxy is within the `Lynxy` class instance:
 ```python
-inst = Lynxy()
+import lynxy
+inst = lynxy.Client()
 ```
 inputs:
-- `host: tuple[str, int] = ['',  56744]`: the host machine IP address and port.
-- `bind: bool = False`: whether to automatically bind to the host machine's IP address and port or to wait until `inst.connect()` is called. 
+- `host: tuple[str, int] = ('',  56744)`: the host machine IP address and port.
 
 returns: `None`
 
@@ -134,10 +134,6 @@ returns: `None`
 
 ---
 
-**start_logging -> None**: Starts the logger which writes to a local file named `lynxy.log`.
-
-returns: `None`
-
 
 
 ***
@@ -181,7 +177,7 @@ def myFunc(connected: bool)
 def myFunc(message: lynxy.Message)
 ```
 
-**ON_CLOSE**
+**ON_DISCONNECT**
 - `exception: lynxy.Exceptions.BaseLynxyException`, an exception from Lynxy (can also be `None`).
 ```python
 def myFunc(exception: lynxy.Exceptions.BaseLynxyException)
