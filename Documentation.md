@@ -189,5 +189,5 @@ def myFunc(exception: lynxy.Exceptions.BaseLynxyException)
 **ON_CONN_ATTEMPT**
 - `potential_target: tuple[str, int]`, the potential target IP / port that is trying to connect to your client. Your callback MUST return True or False, depending on if it allows the connection. If no callback is created, it will reject any connecton attempt that is not the target passed in to `client.connect()`.
 ```python
-def myFunc(potential_target: tuple)
+def myFunc(potential_target: tuple: [str, int])
 ```
