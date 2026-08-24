@@ -164,7 +164,7 @@ def on_message(message: lynxy.Message):
 
 # Events
 
-Lynxy uses events to trigger functions for when different things happen. Lynxy also attempts to pass inputs to these functions and there is, by default, always only 1 input. Below are example functions for each event.<br>
+Lynxy uses events to trigger functions for when different things happen. Lynxy also attempts to pass inputs to these functions and there is, by default, always at least one input. Below are example functions for each event.<br>
 **Note**: Events can be found in `lynxy.Event`.
 
 
@@ -184,4 +184,10 @@ def myFunc(message: lynxy.Message)
 - `exception: lynxy.Exceptions.BaseLynxyException`, an exception from Lynxy (can also be `None`).
 ```python
 def myFunc(exception: lynxy.Exceptions.BaseLynxyException)
+```
+
+**ON_CONN_ATTEMPT**
+- `potential_target: tuple[str, int]`, the potential target IP / port that is trying to connect to your client. Your callback MUST return True or False, depending on if it allows the connection. The default behavior for this event handles that for you, however you can add your own event if you want custom functionality.
+```python
+def myFunc(potential_target: tuple)
 ```
