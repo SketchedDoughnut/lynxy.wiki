@@ -55,7 +55,7 @@ attributes:
 You now have a simple Lynxy client! It can look something like this:
 ```python
 # import lynxy
-from src import lynxy
+import lynxy
 
 # create our client
 host = ('', 56775)
