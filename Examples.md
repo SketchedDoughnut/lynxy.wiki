@@ -12,7 +12,7 @@ diff_host_info = ('', 12345)
 client = lynxy.Lynxy(bind=True, host=diff_host_info)
 ```
 
-2. We want to set up events for different things if they happen. These can be helpful for triggering functions when needed. Each function has its respective type to make it easier to understand what is being passed in. More information about types can be found on the page about events. **Please note that events need to be registered before calling `client.connect()`. Not doing so will lead to unintended behavior.**
+2. We want to set up events for different things if they happen. These can be helpful for triggering functions when needed. Each function has its respective type to make it easier to understand what is being passed in. More information about types can be found on the page about events. **Please note that events need to be registered before calling `connect()`. Not doing so will lead to unintended behavior.**
 ```python
 @client.event(lynxy.Event.ON_CONNECT)
 def my_function(connect_state: boolean):
@@ -33,7 +33,7 @@ target = ['123.456.78.910', 12345]
 lynxy.connect(target)
 ```
 
-4. In order to send data, we can use the send function. This can send anything, and the data sent will be pickled then encrypted. When data is sent, Lynxy will take that and form it into a `lynxy.Message` object, setting the `created_at` timestamp to your machines time at the time of sending. The `recieved_at` is set on the recieving machine before triggering the `ON_MESSAGE` event.
+4. In order to send data, we can use the send function. This can send anything, and the data sent will be pickled then encrypted. When data is sent, Lynxy will take that and form it into a `Message` object, setting the `created_at` timestamp to your machines time at the time of sending. The `received_at` is set on the receiving machine before triggering the `ON_MESSAGE` event.
 ```python
 data = 'hello!'
 client.send(data)
@@ -41,7 +41,7 @@ client.send(data)
 data -> lynxy.Message 
 attributes:
      - created_at
-     - recieved_at
+     - received_at
      - content
 '''
 ```
