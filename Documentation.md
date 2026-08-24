@@ -1,6 +1,6 @@
 # Client
 
-Everything to be used for Lynxy is within the `Lynxy` class instance:
+Everything to be used for Lynxy is within the `Client` class instance:
 ```python
 import lynxy
 inst = lynxy.Client()
