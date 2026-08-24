@@ -25,6 +25,12 @@ def my_function(message: lynxy.Message):
 @client.event(lynxy.Event.ON_DISCONNECT)
 def my_function(error: lynxy.Exceptions.LynxyBaseException | None):
      print(error)
+
+@client.event(lynxy.Event.ON_CONN_ATTEMPT):
+def my_function(incoming_connection: tuple):
+     if incoming_connection == target:
+          return True
+     return False
 ```
 
 3. Now, we want to connect to the target machine. For this, we will assume it is another Lynxy client and connect as so. Do note that `connect()` is not a blocking function and code must continue after calling it to keep the program running. An example of this is in the full code example below.
