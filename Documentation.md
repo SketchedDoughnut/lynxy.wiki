@@ -86,7 +86,7 @@ returns: `None`
 
 ---
 
-**connect -> None**: Connects to the other machine.
+**connect -> bool**: Connects to the other machine.
 
 inputs:
 - `target: tuple[str, int]`: the IP address and port pair of the other machine.
@@ -99,7 +99,7 @@ raises:
 - `lynxy.Exceptions.ConnectionFailedError` if connection role IDs are equal, or UDP / TCP connection fails.
 - `lynxy.Exceptions.TargetUnavailableError` if the target machine is not ready for a connection.
 
-returns: `None`
+returns: `bool` whether the connection succeeded or not.
 
 ---
 
